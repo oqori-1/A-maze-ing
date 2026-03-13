@@ -1,5 +1,3 @@
-# from config_parser import MazeConfig
-
 class Cell:
     def __init__(self, x: int, y: int) -> None:
         self.x = x
@@ -20,26 +18,37 @@ class Maze:
         self.grid = []
 
     def create_grid(self) -> None:
-        for i in range(self.height):
-            rows = []
-            for j in range(self.width):
-                rows.append(Cell(0,1))
-            self.grid.append(rows)
-        print(self.grid)
+        self.grid = []
+        for y in range(self.height):
+            row = []
+            for x in range(self.width):
+                row.append(Cell(x, y))
+            self.grid.append(row)
 
-    def is_inside(self,x,y) ->bool:
-        pass
-
-    def get_cell(self, x: int, y: int):
+    def get_cell(self, x: int, y: int) -> Cell:
         return self.grid[y][x]
 
-    def get_neighbors(self, cell: Cell) -> list:
-        neighbors = []
-        
-        pass
+    def is_inside(self, x: int, y: int) -> bool:
+        return 0 <= x < self.width and 0 <= y < self.height
 
-    def remove_wall_between(self, cell_a: Cell, cell_b: Cell) -> None:
-        pass
+    def get_neighbors(self, cell: Cell) -> list[Cell]:
+        neighbors = []
+        x = cell.x
+        y = cell.y
+
+        if self.is_inside(x, y - 1):
+            neighbors.append(self.get_cell(x, y - 1))  # North
+
+        if self.is_inside(x + 1, y):
+            neighbors.append(self.get_cell(x + 1, y))  # East
+
+        if self.is_inside(x, y + 1):
+            neighbors.append(self.get_cell(x, y + 1))  # South
+
+        if self.is_inside(x - 1, y):
+            neighbors.append(self.get_cell(x - 1, y))  # West
+
+        return neighbors
 
 
 

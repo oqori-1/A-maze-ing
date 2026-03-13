@@ -10,8 +10,6 @@ maze = Maze(conf.width, conf.height, conf.entry, conf.exit)
 maze.create_grid()
 
 
-print("*****")
-
 print(maze.get_cell(0,2))
 
 
